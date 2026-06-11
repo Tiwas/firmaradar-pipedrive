@@ -1,0 +1,35 @@
+{
+  "_comment": "UTKAST — Pipedrive app-manifest med JSON-panel for Firmaradar-berikelse. Verifisert mot gjeldende JSON-panel-kontrakt (https://pipedrive.readme.io/docs/app-extensions-json-panels): Pipedrive kaller data_source_url med query-parametere (resource/view/userId/companyId/selectedIds/isShared/token) og en JWT i 'token' som dekodes med panel-JWT-secret ELLER client_secret. Panel-endepunktet er BYGD i Firmaradar (/integrasjoner/pipedrive/panel). Valider de eksakte felt-/block-nøklene mot Developer Hub ved E2E.",
+  "name": "Firmaradar — Norwegian company intelligence",
+  "description": "Enrichment platform for Norwegian company intelligence. See KYC/AML screening, ownership, transparent risk scoring and financials on Norwegian organizations — multi-source fusion, decision-ready, audit-grade.",
+  "vendor": "Firmaradar",
+  "website": "https://firmaradar.no",
+  "support_url": "https://firmaradar.no/kontakt",
+  "documentation_url": "https://firmaradar.no/dokumentasjon",
+  "privacy_policy_url": "https://firmaradar.no/personvern",
+  "terms_url": "https://firmaradar.no/bruksvilkaar",
+  "oauth": {
+    "_comment": "Authorization Code. callback_url må registreres i Developer Hub. Organizations ligger under Contacts-scopet i Pipedrive, så contacts:read trengs for å lese orgnr-custom-feltet på Organization. /users/me (company_id ved install) dekkes av base.",
+    "callback_url": "https://firmaradar.no/integrasjoner/pipedrive/callback",
+    "scopes": ["base", "contacts:read"]
+  },
+  "uninstall_url": "https://firmaradar.no/integrasjoner/pipedrive/uninstall",
+  "custom_fields": {
+    "_comment": "Connectoren KREVER ikke at vi oppretter feltet — firma-admin mapper et eksisterende Organization-felt som holder orgnr i Firmaradar-utvidelsen. Et anbefalt felt kan opprettes ved install.",
+    "organization": [
+      { "key": "firmaradar_orgnr", "name": "Org.nr (Firmaradar)", "field_type": "varchar" }
+    ]
+  },
+  "extensions": {
+    "json_panels": [
+      {
+        "name": "Firmaradar — risiko & KYC",
+        "location": "organization_details",
+        "data_source_url": "https://firmaradar.no/integrasjoner/pipedrive/panel",
+        "_auth": "Pipedrive signerer kallet med en JWT i 'token'-query-parameteren. Sett en JWT-secret i Developer Hub (eller la den stå tom så client_secret brukes). Firmaradar verifiserer signaturen (HS256), resolver companyId -> Firmaradar-konto (OAuth-binding), henter orgnr fra det mappede custom-feltet via Pipedrive-API, og returnerer panel-data — entitlement- + API-abo-gatet. INGEN delt API-nøkkel.",
+        "_response": "Single-object-kontrakt: endepunktet returnerer { data: { id:<num>, header:<tittel>, <felt-id>:<strengverdi> }, external_link:{url,label} }. Feiltilstander: { error:{title,subtitle} }. Felt-ID-ene er kode-eid allowlist (pipedrive_fields.FIELD_CATALOG).",
+        "_schema": "JSON-panel-schemaet limes inn i Developer Hub og genereres fra pipedrive_fields.json_panel_schema() — type:object, required:[id,header], alle felt som #/definitions/text. Schema + respons deler felt-ID-er, så de holder seg i sync."
+      }
+    ]
+  }
+}

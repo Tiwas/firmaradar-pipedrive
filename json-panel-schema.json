@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "header"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/definitions/numerical"
+    },
+    "header": {
+      "$ref": "#/definitions/header"
+    },
+    "risk_score": {
+      "$ref": "#/definitions/text",
+      "label": "Risikoscore (0-100)"
+    },
+    "risk_level": {
+      "$ref": "#/definitions/text",
+      "label": "Risikonivå"
+    },
+    "fiv_status": {
+      "$ref": "#/definitions/text",
+      "label": "FIV-status"
+    },
+    "aml_status": {
+      "$ref": "#/definitions/text",
+      "label": "AML/PEP"
+    },
+    "org_form": {
+      "$ref": "#/definitions/text",
+      "label": "Selskapsform"
+    },
+    "nace": {
+      "$ref": "#/definitions/text",
+      "label": "Bransje (NACE)"
+    },
+    "stiftelsesdato": {
+      "$ref": "#/definitions/text",
+      "label": "Stiftelsesdato"
+    },
+    "mva_registrert": {
+      "$ref": "#/definitions/text",
+      "label": "MVA-registrert"
+    },
+    "driftsinntekter": {
+      "$ref": "#/definitions/text",
+      "label": "Omsetning"
+    },
+    "driftsresultat": {
+      "$ref": "#/definitions/text",
+      "label": "Driftsresultat"
+    },
+    "driftsmargin": {
+      "$ref": "#/definitions/text",
+      "label": "Driftsmargin"
+    },
+    "soliditet": {
+      "$ref": "#/definitions/text",
+      "label": "Soliditet"
+    },
+    "likviditetsgrad": {
+      "$ref": "#/definitions/text",
+      "label": "Likviditetsgrad"
+    }
+  }
+}
